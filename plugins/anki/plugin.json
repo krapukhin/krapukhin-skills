@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "anki",
+  "version": "0.1.0",
+  "description": "Adds illustrated English vocabulary to the user's Anki decks from chat word lists and Kindle exports. Requires a working Anki connection and an image generation capability."
+}

@@ -1,8 +1,8 @@
 # krapukhin-skills
 
 Личный каталог скилов (skills) Dmitry Krapukhin. Плагины распространяются
-через marketplace для [Claude Code](https://code.claude.com); `handoff` также
-доступен как плагин Codex из этого же репозитория.
+через marketplace для [Claude Code](https://code.claude.com); `handoff` и `anki`
+также доступны как плагины Codex из этого же репозитория.
 
 ## Список скилов
 
@@ -15,6 +15,8 @@
 | `obsidian` | `obsidian-clean-transcript` | "почисти транскрипт", "причеши лекцию", длинная расшифровка видео-лекции по ML. | Переписывает файл по главам в стиле Ильяхова без подтверждений, ставит тег `clean_transcript_skill`. |
 | `obsidian` | `obsidian-fix-article` | Кривой машинный перевод ML-статьи; статья на английском (например, Андрея Лукьяненко), которую нужно перевести; либо просто "почисти статью"/"улучши текст" для уже связного, но раздутого текста. | Три режима: правка перевода по оригиналу (`link:` во фронтматтере), перевод с нуля, или общая редакторская полировка без сверки с оригиналом; ставит тег `skill_improved`/`skill_translated`/`skill_polished`. |
 | `obsidian` | `obsidian-llm-gallery-card` | Нужна заметка по модели из LLM Architecture Gallery (Sebastian Raschka) — одна или массово по списку. | Фетчит страницу галереи, вытаскивает Show details, создаёт файл-карточку модели по шаблону с embed картинки архитектуры. |
+| `anki` | `anki-english-words` | Пользователь присылает список английских слов или фраз для `Self_Eng_HW`. | Проверяет дубли, создаёт карточки с переводом, примером, произношением, мнемоникой и иллюстрацией. |
+| `anki` | `anki-kindle-db` | Пользователь передаёт Kindle `vocab.db` или выгрузку Kmate. | Сверяет слова с исторической выгрузкой и текущей Anki, добавляет только новые карточки с книжной цитатой, мнемоникой и картинкой. |
 
 ## Подключение
 
@@ -41,7 +43,7 @@
 /plugin marketplace update krapukhin-skills
 ```
 
-## Handoff в Codex (macOS и Ubuntu)
+## Handoff и Anki в Codex (macOS и Ubuntu)
 
 В терминале macOS или Ubuntu с установленным Codex CLI команды одинаковые.
 После публикации репозитория добавьте маркетплейс и установите плагин:
@@ -49,11 +51,18 @@
 ```bash
 codex plugin marketplace add krapukhin/krapukhin-skills
 codex plugin add handoff@krapukhin-skills
+codex plugin add anki@krapukhin-skills
 ```
 
 В новом чате вызывайте `$handoff` или попросите завершить задачу и подготовить
 новый чат. Claude Code использует `/handoff`. Оба агента читают один файл
 `plugins/handoff/skills/handoff/SKILL.md`.
+
+Для `anki` нужен доступ агента к запущенной локальной Anki через AnkiConnect
+и возможность генерировать изображения. В Codex слова можно отправлять списком
+по одному на строке; для Kindle передайте `vocab.db`. Если эти скиллы уже
+установлены вручную в `~/.codex/skills`, оставьте один источник перед
+использованием плагина, чтобы избежать дублей.
 
 Когда в репозитории опубликована новая версия `handoff`, обновите снимок
 маркетплейса и переустановите плагин, чтобы убрать прежнюю локальную копию:
@@ -135,13 +144,14 @@ rm -rf <project>/.claude/skills/<name>
 
 ```
 .claude-plugin/marketplace.json   # описание маркетплейса и список плагинов
-.agents/plugins/marketplace.json  # каталог Codex (пока только handoff)
+.agents/plugins/marketplace.json  # каталог Codex (handoff и anki)
 plugins/
   <plugin-name>/
     .claude-plugin/plugin.json    # манифест плагина
     plugin.json                   # переносимый манифест, если плагин есть в Codex
     skills/
       <skill-name>/SKILL.md       # скилы плагина
+      <skill-name>/scripts/       # вспомогательные скрипты, если нужны
 ```
 
 ## Как добавить новый плагин
@@ -151,6 +161,9 @@ plugins/
    полями `name`, `version`, `description`.
 3. Добавить в `.claude-plugin/marketplace.json` запись в массив `plugins`:
    `{ "name": "<plugin-name>", "source": "<plugin-name>" }`.
+
+Если плагин нужен и в Codex, добавьте `plugins/<plugin-name>/plugin.json` и
+запись в `.agents/plugins/marketplace.json`.
 
 ## Как добавить новый скил в существующий плагин
 

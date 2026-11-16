@@ -5,10 +5,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repository is
 
 A personal Claude Code plugin marketplace (published as `krapukhin/krapukhin-skills`). It has no
-build, lint, or test tooling — the repository *is* its own artifact: a `marketplace.json` plus a set
-of plugins, each containing skills written as plain markdown with YAML frontmatter. There is no
-code to compile or execute; "correctness" here means valid JSON and correctly structured files, not
-passing tests.
+build, lint, or repository-wide test tooling. The repository contains JSON manifests, Markdown
+skills with YAML frontmatter, and optional helper scripts. Correctness means valid manifests and
+skill structure, plus running any changed helper script against a representative sample.
 
 ## Verifying changes
 
@@ -41,6 +40,7 @@ plugins/
     .claude-plugin/plugin.json      # plugin manifest: name, version, description
     skills/
       <skill-name>/SKILL.md         # one skill: YAML frontmatter + markdown instructions
+      <skill-name>/scripts/         # optional helpers used by that skill
 ```
 
 - `marketplace.json`'s `plugins` array is the single source of truth for which plugins exist; each
@@ -51,9 +51,9 @@ plugins/
   needs to change.
 - Adding a new *plugin* requires two coordinated edits: the new `plugins/<plugin-name>/` directory
   (with its manifest) and a new entry in `marketplace.json`'s `plugins` array.
-- `handoff` is also listed in `.agents/plugins/marketplace.json` for Codex; its
-  portable manifest is `plugins/handoff/plugin.json`, and both hosts read the
-  same `plugins/handoff/skills/handoff/SKILL.md`.
+- `handoff` and `anki` are also listed in `.agents/plugins/marketplace.json` for
+  Codex. Their portable manifests are `plugins/<name>/plugin.json`, and both
+  hosts read the same files in each plugin's `skills/` directory.
 - Naming: kebab-case for both plugin names and skill names.
 - Every skill's `description` must state its trigger condition explicitly (e.g. "Use when...") —
   this is the field the model uses to decide whether to load the skill, so vague descriptions make
@@ -101,8 +101,8 @@ outside `skills/` directories, so that the skills remain portable across tools.
 
 ## Current State
 
-- Пять плагинов: `starter`, `handoff`, `ml-project`, `conventions-check`,
-  `obsidian`. Актуальных Obsidian-скиллов три: `obsidian-clean-transcript`,
+- Шесть плагинов: `starter`, `handoff`, `ml-project`, `conventions-check`,
+  `obsidian`, `anki`. Актуальных Obsidian-скиллов три: `obsidian-clean-transcript`,
   `obsidian-fix-article`, `obsidian-llm-gallery-card`.
 - Главные файлы: `.claude-plugin/marketplace.json`, `README.md` и
   `plugins/*/skills/*/SKILL.md`. Подробная хронология — в `HISTORY.md`.
