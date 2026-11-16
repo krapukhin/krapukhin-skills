@@ -1,0 +1,5 @@
+{
+  "name": "conventions-check",
+  "version": "0.1.0",
+  "description": "Audits an ML project against its ml-project conventions on demand and reports violations instead of assuming they were followed."
+}

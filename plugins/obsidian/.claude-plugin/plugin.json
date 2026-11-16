@@ -1,0 +1,5 @@
+{
+  "name": "obsidian",
+  "version": "0.1.0",
+  "description": "Skills for maintaining ML/AI notes in an Obsidian vault: cleaning and translating articles/transcripts, and building LLM architecture gallery cards."
+}

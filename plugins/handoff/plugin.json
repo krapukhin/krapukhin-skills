@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "handoff",
+  "version": "0.2.0",
+  "description": "Records a verified task handoff in history.md and prepares a concise next-chat summary for Claude Code and Codex."
+}

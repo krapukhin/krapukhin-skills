@@ -1,0 +1,33 @@
+{
+  "name": "krapukhin-skills",
+  "owner": {
+    "name": "Dmitry Krapukhin"
+  },
+  "metadata": {
+    "description": "Dmitry Krapukhin's personal catalog of Claude Code skills, distributed as plugins.",
+    "version": "0.1.0"
+  },
+  "pluginRoot": "./plugins",
+  "plugins": [
+    {
+      "name": "starter",
+      "source": "starter"
+    },
+    {
+      "name": "handoff",
+      "source": "handoff"
+    },
+    {
+      "name": "ml-project",
+      "source": "ml-project"
+    },
+    {
+      "name": "conventions-check",
+      "source": "conventions-check"
+    },
+    {
+      "name": "obsidian",
+      "source": "obsidian"
+    }
+  ]
+}

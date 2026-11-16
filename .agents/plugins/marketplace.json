@@ -1,0 +1,20 @@
+{
+  "name": "krapukhin-skills",
+  "interface": {
+    "displayName": "Krapukhin Skills"
+  },
+  "plugins": [
+    {
+      "name": "handoff",
+      "source": {
+        "source": "local",
+        "path": "./plugins/handoff"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
