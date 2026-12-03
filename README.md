@@ -1,62 +1,59 @@
 # krapukhin-skills
 
-Личный каталог скилов (skills) Dmitry Krapukhin. Плагины распространяются
-через marketplace для [Claude Code](https://code.claude.com); `handoff` и `anki`
-также доступны как плагины Codex из этого же репозитория.
+Личный каталог скилов (skills) Dmitry Krapukhin. Pi читает скиллы напрямую,
+Codex устанавливает их через маркетплейс. У каждого скилла один исходный
+`SKILL.md`. Манифесты Claude Code сохранены для прежних установок.
 
 ## Список скилов
 
 | Плагин    | Скил      | Когда срабатывает                                                                                      | Что делает                                                                                              |
 | --------- | --------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `starter` | `hello`   | Пользователь просит проверить/протестировать, что маркетплейс работает.                                   | Отвечает "Marketplace works!" и называет плагин и маркетплейс, из которых загружен скил.                   |
-| `handoff` | `handoff` | В конце задачи: `/handoff` в Claude Code, `$handoff` в Codex или просьба подготовить новый чат. | Записывает проверенный итог без дублей в `history.md` активного проекта и выдаёт короткий блок для следующего чата. |
-| `ml-project` | `ml-project-setup` | Старт нового ML/DS-проекта, либо работа с кодом внутри уже такого проекта. | Разворачивает окружение через `uv` (+ `nbformat`) и структуру `data/input`, `data/output`, `src` (адаптеры/модели/постобработка), `notebooks`, `logs`, `prompts`; следит за `logging` вместо `print`, кредами только в `.env`, промптами в `prompts/*.yaml`, логом работы в `HISTORY.md` и комментариями в стиле Ильяхова. |
-| `conventions-check` | `conventions-check` | Явный запрос проверить/провести аудит проекта на соответствие ML-конвенциям. | Сверяет проект с правилами `ml-project-setup` (окружение, структура, логирование, секреты, промпты, HISTORY.md, стиль комментариев) и показывает список нарушений перед тем, как что-то чинить. |
-| `obsidian` | `obsidian-clean-transcript` | "почисти транскрипт", "причеши лекцию", длинная расшифровка видео-лекции по ML. | Переписывает файл по главам в стиле Ильяхова без подтверждений, ставит тег `clean_transcript_skill`. |
-| `obsidian` | `obsidian-fix-article` | Кривой машинный перевод ML-статьи; статья на английском (например, Андрея Лукьяненко), которую нужно перевести; либо просто "почисти статью"/"улучши текст" для уже связного, но раздутого текста. | Три режима: правка перевода по оригиналу (`link:` во фронтматтере), перевод с нуля, или общая редакторская полировка без сверки с оригиналом; ставит тег `skill_improved`/`skill_translated`/`skill_polished`. |
-| `obsidian` | `obsidian-llm-gallery-card` | Нужна заметка по модели из LLM Architecture Gallery (Sebastian Raschka) — одна или массово по списку. | Фетчит страницу галереи, вытаскивает Show details, создаёт файл-карточку модели по шаблону с embed картинки архитектуры. |
+| `handoff` | `handoff` | В конце задачи: `/skill:handoff` в Pi, `$handoff` в Codex или просьба подготовить новый чат. | Записывает проверенный итог без дублей в `history.md` активного проекта и выдаёт короткий блок для следующего чата. |
+| `ml-project` | `ml-project-setup` | Старт нового ML/DS-проекта, либо работа с кодом внутри уже такого проекта. | Разворачивает окружение через `uv` (+ `nbformat`) и структуру `data/input`, `data/output`, `src` (адаптеры/модели/постобработка), `notebooks`, `logs`, `prompts`; следит за `logging` вместо `print`, кредами только в `.env`, промптами в `prompts/*.yaml`, логом работы в `history.md` и комментариями в стиле Ильяхова. |
+| `conventions-check` | `conventions-check` | Явный запрос проверить/провести аудит проекта на соответствие ML-конвенциям. | Сверяет проект с правилами `ml-project-setup` (окружение, структура, логирование, секреты, промпты, history.md, стиль комментариев) и показывает список нарушений перед тем, как что-то чинить. |
+| `obsidian` | `obsidian-import-article` | Сохранить статью по URL или из Markdown; перевести обзор Андрея Лукьяненко. | Импортирует без сокращений: сохраняет структуру, формулы, код, подписи и локальные картинки. Для Лукьяненко — перевод и шаблон `11-Arxiv`; у обычных статей язык не меняет без запроса. |
+| `obsidian` | `obsidian-edit-text` | Почистить расшифровку, вычитать статью или исправить перевод. | Обрабатывает расшифровку по главам или вычитывает связный текст в стиле Ильяхова. При исправлении перевода сверяется с источником. |
+| `obsidian` | `obsidian-llm-gallery-card` | Сверить модели Raschka с vault и Anki. | Показывает план; после подтверждения создаёт карточки с оригиналами схем, обновляет индексы и догружает пропуски в AnkiConnect. |
 | `anki` | `anki-english-words` | Пользователь присылает список английских слов или фраз для `Self_Eng_HW`. | Проверяет дубли, создаёт карточки с переводом, примером, произношением, мнемоникой и иллюстрацией. |
 | `anki` | `anki-kindle-db` | Пользователь передаёт Kindle `vocab.db` или выгрузку Kmate. | Сверяет слова с исторической выгрузкой и текущей Anki, добавляет только новые карточки с книжной цитатой, мнемоникой и картинкой. |
 
-## Подключение
+## Скиллы в Pi
 
-Добавить маркетплейс:
+Подключи нужные папки скиллов ссылками в `.agents/skills/` проекта или
+`~/.agents/skills/` для всех проектов. Например, из корня Obsidian vault:
 
-```
-/plugin marketplace add krapukhin/krapukhin-skills
-```
-
-Установить плагин из него (например, `starter`):
-
-```
-/plugin install starter@krapukhin-skills
+```bash
+mkdir -p .agents/skills
+ln -s /путь/к/krapukhin-skills/plugins/obsidian/skills/obsidian-edit-text .agents/skills/obsidian-edit-text
 ```
 
-`krapukhin-skills` — это имя маркетплейса (поле `name` в
-`.claude-plugin/marketplace.json`), а не название GitHub-репозитория; в данном
-случае они совпадают, но при обращении к маркетплейсу всегда используется
-именно это имя.
+В Pi запусти `/reload`, затем `/skill:obsidian-edit-text`. Для импорта
+и галереи подключи `obsidian-import-article` и `obsidian-llm-gallery-card`
+тем же способом. Для галереи нужна запущенная Anki с AnkiConnect. Путь
+к vault и имя колоды можно передать скрипту. Оставь по одной копии скилла:
+`obsidian-edit-text` заменяет `obsidian-clean-transcript` и `obsidian-fix-article`.
 
-## Обновление
-
-```
-/plugin marketplace update krapukhin-skills
-```
-
-## Handoff и Anki в Codex (macOS и Ubuntu)
+## Плагины в Codex (macOS и Ubuntu)
 
 В терминале macOS или Ubuntu с установленным Codex CLI команды одинаковые.
-После публикации репозитория добавьте маркетплейс и установите плагин:
+Добавьте маркетплейс и установите нужные плагины:
 
 ```bash
 codex plugin marketplace add krapukhin/krapukhin-skills
+codex plugin add starter@krapukhin-skills
 codex plugin add handoff@krapukhin-skills
+codex plugin add ml-project@krapukhin-skills
+codex plugin add conventions-check@krapukhin-skills
+codex plugin add obsidian@krapukhin-skills
 codex plugin add anki@krapukhin-skills
 ```
 
-В новом чате вызывайте `$handoff` или попросите завершить задачу и подготовить
-новый чат. Claude Code использует `/handoff`. Оба агента читают один файл
-`plugins/handoff/skills/handoff/SKILL.md`.
+Чтобы проверить неопубликованные изменения, добавь локальную копию вместо
+GitHub: `codex plugin marketplace add /путь/к/krapukhin-skills`.
+
+Устанавливайте только те плагины, которые нужны. В новом чате вызывайте
+`$handoff` или попросите завершить задачу и подготовить новый чат.
 
 Для `anki` нужен доступ агента к запущенной локальной Anki через AnkiConnect
 и возможность генерировать изображения. В Codex слова можно отправлять списком
@@ -64,24 +61,31 @@ codex plugin add anki@krapukhin-skills
 установлены вручную в `~/.codex/skills`, оставьте один источник перед
 использованием плагина, чтобы избежать дублей.
 
-Когда в репозитории опубликована новая версия `handoff`, обновите снимок
-маркетплейса и переустановите плагин, чтобы убрать прежнюю локальную копию:
+Когда опубликована новая версия плагина, обновите снимок маркетплейса и
+переустановите нужный плагин, чтобы убрать прежнюю локальную копию (пример для
+`obsidian`):
 
 ```bash
 codex plugin marketplace upgrade krapukhin-skills
-codex plugin remove handoff@krapukhin-skills
-codex plugin add handoff@krapukhin-skills
+codex plugin remove obsidian@krapukhin-skills
+codex plugin add obsidian@krapukhin-skills
 ```
 
 Проверить установку можно командой
-`codex plugin list --marketplace krapukhin-skills`. Если `handoff` ранее был
-установлен вручную как отдельный скилл, его копия может конфликтовать с
-версией из плагина; оставьте только один источник перед использованием.
+`codex plugin list --marketplace krapukhin-skills`. Если любой из скиллов уже
+установлен вручную как отдельная копия, она может конфликтовать с версией из
+плагина; оставьте только один источник перед использованием.
 
-`handoff` пишет в `history.md` активного проекта (строчные буквы). Это
-отдельный файл от `HISTORY.md`, который использует `ml-project-setup`.
+`handoff` и `ml-project-setup` пишут в `history.md` активного проекта
+(строчные буквы). Если в старом ML-проекте есть `HISTORY.md`, сохраните его
+записи при переходе на новое имя файла.
 
-## Как убрать старые скилы
+## Прежние установки Claude Code
+
+Ниже – справка для проектов, которые раньше подключали этот маркетплейс
+через Claude Code.
+
+### Как убрать старые скилы
 
 Скилы, которые раньше лежали как обычные файлы (не через плагин) — например,
 `~/.claude/skills/<name>/SKILL.md` (личные, на всех проектах) или
@@ -97,7 +101,7 @@ rm -rf <project>/.claude/skills/<name>
 Больше ничего чистить не нужно — никакого индекса или реестра, который бы
 на него ссылался, нет.
 
-## Как подключить скилы этого репозитория в старом проекте
+### Как подключались скилы в старом проекте
 
 В корне нужного проекта (в самом Claude Code, не в терминале):
 
@@ -128,7 +132,7 @@ rm -rf <project>/.claude/skills/<name>
 Удаление самого маркетплейса (`/plugin marketplace remove krapukhin-skills`)
 попутно удаляет все установленные из него плагины.
 
-## Где это видно в репозитории старого проекта
+### Где хранятся настройки в старом проекте
 
 - **Scope `user`** — нигде. Всё состояние живёт вне репозитория проекта, в
   `~/.claude/settings.json` (список плагинов и маркетплейсов) и в кеше
@@ -144,11 +148,11 @@ rm -rf <project>/.claude/skills/<name>
 
 ```
 .claude-plugin/marketplace.json   # описание маркетплейса и список плагинов
-.agents/plugins/marketplace.json  # каталог Codex (handoff и anki)
+.agents/plugins/marketplace.json  # каталог Codex с теми же плагинами
 plugins/
   <plugin-name>/
     .claude-plugin/plugin.json    # манифест плагина
-    plugin.json                   # переносимый манифест, если плагин есть в Codex
+    plugin.json                   # переносимый манифест для Codex
     skills/
       <skill-name>/SKILL.md       # скилы плагина
       <skill-name>/scripts/       # вспомогательные скрипты, если нужны
@@ -162,8 +166,8 @@ plugins/
 3. Добавить в `.claude-plugin/marketplace.json` запись в массив `plugins`:
    `{ "name": "<plugin-name>", "source": "<plugin-name>" }`.
 
-Если плагин нужен и в Codex, добавьте `plugins/<plugin-name>/plugin.json` и
-запись в `.agents/plugins/marketplace.json`.
+Добавьте `plugins/<plugin-name>/plugin.json` и запись в
+`.agents/plugins/marketplace.json` с путём `./plugins/<plugin-name>`.
 
 ## Как добавить новый скил в существующий плагин
 

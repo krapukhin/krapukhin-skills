@@ -9,7 +9,7 @@ When the user sends English words or phrases on separate lines in an established
 
 ## Collection convention
 
-Use the connected Anki tools. Check the current deck and note type before writing, because the collection may change. As of November 2026, the target deck is `Self_Eng_HW`; vocabulary notes use `Basic (and reversed card)_` with `Front` and `Back`. Its templates create two cards. `Front` appears as the English question, and `Back` appears as the Russian question in the reverse card. Put the illustration in `Back` only. Grammar notes in the deck may use a different type and do not define the vocabulary format.
+Use the available Anki connection and image generation capability. If either is unavailable, explain what is missing and leave the affected notes uncreated; do not claim they were added. Check the current deck and note type before writing, because the collection may change. As of November 2026, the target deck is `Self_Eng_HW`; vocabulary notes use `Basic (and reversed card)_` with `Front` and `Back`. Its templates create two cards. `Front` appears as the English question, and `Back` appears as the Russian question in the reverse card. Put the illustration in `Back` only. Grammar notes in the deck may use a different type and do not define the vocabulary format.
 
 Match the existing vocabulary style:
 

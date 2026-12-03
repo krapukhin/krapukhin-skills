@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "starter",
+  "version": "0.1.0",
+  "description": "Starter plugin used to verify that the krapukhin-skills marketplace is wired up correctly."
+}

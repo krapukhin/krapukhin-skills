@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ml-project",
+  "version": "0.2.0",
+  "description": "Conventions for scaffolding and working in ML/data-science projects: uv environment, data/src/notebooks/logs/prompts layout, .env secrets, history.md work log, standard logging, Ilyakhov-style comments."
+}

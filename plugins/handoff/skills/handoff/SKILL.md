@@ -1,8 +1,8 @@
 ---
 name: handoff
 description: >
-  Use when the user invokes /handoff in Claude Code or $handoff in Codex,
-  or asks to finish the current task and prepare a new chat. Verify the task
+  Use when the user invokes /skill:handoff in Pi, $handoff in Codex, or
+  /handoff in Claude Code, or asks to finish a task and prepare a new chat. Verify the task
   outcome, append a nonduplicate entry to the active project's history.md,
   preserve only durable rules in project instructions, and provide a short
   next-chat handoff.
@@ -57,8 +57,8 @@ writing `history.md` itself as bookkeeping, not new task work.
 
 ## 3. Preserve only lasting project guidance
 
-Update the active project's `CLAUDE.md` for Claude Code and/or `AGENTS.md`
-for Codex only when this task established a genuinely durable rule or an
+Update the active project's `AGENTS.md` for Pi and Codex or `CLAUDE.md`
+for Claude Code only when this task established a genuinely durable rule or an
 architectural constraint that future work must follow. Use whichever of
 these files the project actually uses; if both are present, keep relevant
 guidance consistent. Do not create either file merely to record this task.

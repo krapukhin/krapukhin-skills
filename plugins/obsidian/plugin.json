@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "obsidian",
+  "version": "0.2.0",
+  "description": "Imports and edits articles and transcripts in Obsidian, and syncs LLM architecture gallery cards between Obsidian and Anki."
+}
