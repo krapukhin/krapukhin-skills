@@ -32,6 +32,26 @@
     {
       "name": "anki",
       "source": "anki"
+    },
+    {
+      "name": "flow",
+      "source": "flow"
+    },
+    {
+      "name": "procommit",
+      "source": "procommit"
+    },
+    {
+      "name": "weekly-review",
+      "source": "weekly-review"
+    },
+    {
+      "name": "free-expert-choose",
+      "source": "free-expert-choose"
+    },
+    {
+      "name": "fix-pi-open-tui",
+      "source": "fix-pi-open-tui"
     }
   ]
 }

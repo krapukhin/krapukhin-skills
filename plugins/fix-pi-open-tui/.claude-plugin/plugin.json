@@ -1,0 +1,5 @@
+{
+  "name": "fix-pi-open-tui",
+  "version": "0.1.0",
+  "description": "Restore the compact Pi footer after a pi-open-tui update."
+}

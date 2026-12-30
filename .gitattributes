@@ -1,0 +1,2 @@
+# В unified diff пробел перед табуляцией отмечает строку контекста.
+plugins/fix-pi-open-tui/skills/fix-pi-open-tui/footer.patch text eol=lf whitespace=-space-before-tab

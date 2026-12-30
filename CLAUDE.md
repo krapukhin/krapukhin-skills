@@ -51,7 +51,7 @@ plugins/
   needs to change.
 - Adding a new *plugin* requires two coordinated edits: the new `plugins/<plugin-name>/` directory
   (with its manifest) and a new entry in `marketplace.json`'s `plugins` array.
-- `handoff` and `anki` are also listed in `.agents/plugins/marketplace.json` for
+- All plugins are also listed in `.agents/plugins/marketplace.json` for
   Codex. Their portable manifests are `plugins/<name>/plugin.json`, and both
   hosts read the same files in each plugin's `skills/` directory.
 - Naming: kebab-case for both plugin names and skill names.
@@ -92,17 +92,15 @@ outside `skills/` directories, so that the skills remain portable across tools.
 - В `obsidian-fix-article` явный запрос пользователя определяет режим раньше
   языка файла; проверка тега `skill_polished` или старого `clean_skill` должна
   идти до составления списка правок.
-- `handoff` использует один `SKILL.md` для Claude Code и Codex. Итоги задач
-  пишет в строчный `history.md` активного проекта; устойчивые правила при
-  необходимости идут в `CLAUDE.md` или `AGENTS.md`. В ML-проектах уже может
-  существовать отдельный `HISTORY.md` от `ml-project-setup`.
+- `handoff` использует один `SKILL.md` для Pi, Claude Code и Codex. Итоги
+  сохраняет по правилам активного проекта, иначе использует существующий
+  `history.md` или `HISTORY.md`. Новый журнал по умолчанию – `history.md`.
 - Для многострочного `description` с буквальными кавычками используйте YAML
   block scalar (`description: >`), иначе фронтматтер может не разбираться.
 
 ## Current State
 
-- Шесть плагинов: `starter`, `handoff`, `ml-project`, `conventions-check`,
-  `obsidian`, `anki`. Актуальных Obsidian-скиллов три: `obsidian-clean-transcript`,
-  `obsidian-fix-article`, `obsidian-llm-gallery-card`.
+- Состав плагинов и скиллов указан в `README.md`. Пять скиллов Flow входят
+  в плагин `flow`. Для обслуживания Pi нужны соответствующие локальные пакеты.
 - Главные файлы: `.claude-plugin/marketplace.json`, `README.md` и
   `plugins/*/skills/*/SKILL.md`. Подробная хронология — в `HISTORY.md`.

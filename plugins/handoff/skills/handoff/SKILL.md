@@ -1,84 +1,68 @@
 ---
 name: handoff
 description: >
-  Use when the user invokes /skill:handoff in Pi, $handoff in Codex, or
-  /handoff in Claude Code, or asks to finish a task and prepare a new chat. Verify the task
-  outcome, append a nonduplicate entry to the active project's history.md,
-  preserve only durable rules in project instructions, and provide a short
-  next-chat handoff.
+  Use when the user invokes /skill:handoff in Pi, $handoff in Codex or /handoff in Claude Code,
+  or asks to close a task and prepare the next chat («задача завершена», «переходим к следующей
+  задаче», «начнём новый чат»). Сверяет результат, обновляет заметки проекта без дублей и готовит
+  первый запрос для новой сессии. Не запускай при обсуждении планов, самого скилла или задания
+  параллельному агенту без завершения текущего этапа.
 ---
 
-# Handoff
+# Handoff: завершение этапа и передача контекста
 
-Close the current task using the tools available in the active agent. Work in
-the root of the **active project**, which may differ from the repository that
-installed this skill. Do not write to the plugin's installation or source
-unless that repository is itself the active project.
+За один вызов зафиксируй результат и подготовь первый запрос для нового чата. Пиши на языке пользователя. Не задавай уточняющих вопросов: если не хватает фактов, обозначь пробел. Даже если писать файлы нельзя, выдай блок для продолжения.
 
-## 1. Establish what actually happened
+## 1. Установи, что произошло
 
-Review the current conversation and inspect the active project's files and
-change status. Separate this task's changes from pre-existing or unrelated
-work. Identify the completed result, files changed for this task, decisions,
-checks actually run and their outcomes, unfinished work, and the next useful
-step. Verify claims against files or tool output when possible. If the active
-project is ambiguous, resolve it from the task context before writing.
+- Определи активный проект по задаче и файлам, а не по каталогу запуска или расположению скилла. Прочитай инструкции проекта и нужные заметки. Если корень неоднозначен, не записывай ничего наугад. Не меняй установку скилла, глобальные инструкции и посторонние проекты.
+- Отдели выполненное от предложенного. Укажи результат, причины важных решений, фактически проведённые проверки, сбои и ограничения. Если работа прервана, зафиксируй последнюю подтверждённую точку и блокер.
+- Для каждого задействованного Git-репозитория сверь ветку, последние коммиты, статус и относящиеся к задаче изменения в индексе и рабочем дереве. Не приписывай себе чужие правки. Локальная ссылка не подтверждает состояние сервера.
+- Для ноутбуков различай сохранённые артефакты и объекты в памяти ядра. Укажи, откуда восстановить состояние и с какого шага можно продолжить. Если состояние ядра неизвестно, так и скажи.
+- Для Flow сверь нужные разделы `spec.md`, `plan.md`, `tasks.md` и `review.md`, если они есть. Отметь расхождения с фактическим результатом. Не меняй карточки, их статусы и приёмку.
 
-Do not claim that a check passed if it was not run or its result is unknown.
-Describe failed checks and limitations plainly. Do not include credentials,
-tokens, secret values, private data, or copied sensitive output in the log or
-handoff block. Refer to sensitive files only in general terms when needed.
+Используй имеющиеся свидетельства. Не запускай тесты, расчёты и внешние запросы ради передачи. Не меняй Git, код или данные. Не включай в заметки и ответ секреты, личные данные и сырые логи.
 
-## 2. Record the task in `history.md`
+## 2. Сохрани только новое
 
-Use the lowercase file `history.md` at the active project root. Create it if
-missing; otherwise append without rewriting earlier entries. Record the
-current local date and time **with a timezone offset** (for example,
-`2026-11-16 18:30 +03:00`). Obtain the time from the environment; do not
-guess it. Write in the user's language and use this compact format (translate
-the field labels when appropriate):
+**Куда писать.** Следуй правилам активного проекта о месте, формате и порядке записи. Если итог ведут в `_local/HISTORY.md`, `SYSTEM_HANDOFF.md`, карточках Flow или другом указанном месте, не заводи параллельный журнал. Если запись потребовала бы изменить карточку Flow, оставь её исполнителю и укажи это в блоке.
+
+Если проект не задаёт маршрут, используй существующий журнал в корне (`history.md` или `HISTORY.md`), сохранив регистр имени. Если есть оба и выбор неясен, не объединяй их и пропусти запись. Если журнала нет, создай `history.md` только для нового результата. Не дублируй один итог по всем репозиториям, файлы которых пришлось прочитать.
+
+**Повторный вызов.** Сравни результат, решения, изменения, проверки и остаток работы с последней записью по этой задаче, а не просто с последней строкой файла. Правки заметок самим handoff, новая формулировка и смена даты не считаются новой работой. Без новых фактов не меняй файлы и время записи. Всё равно подготовь актуальный блок для чата.
+
+**История.** Добавь только новые факты, не переписывай старые записи. Возьми местную дату, время и смещение часового пояса из окружения, не угадывай. Если формат не задан, используй такой:
 
 ```markdown
-## YYYY-MM-DD HH:MM ±HH:MM — <task>
-- Результат: <verified outcome>
-- Изменённые файлы: <paths changed by this task, or «нет»>
-- Решения: <durable or task-specific decisions, or «нет»>
-- Проверки: <commands/checks and actual results, or «не запускались»>
-- Незавершённое: <remaining work, or «нет»>
-- Следующий шаг: <one concrete next step, or «ожидать новую задачу»>
+## ГГГГ-ММ-ДД ЧЧ:ММ ±ЧЧ:ММ – название этапа
+- Результат и изменённые файлы:
+- Решение и причина:
+- Проверки и ограничения:
+- Что осталось:
 ```
 
-Before appending, compare the proposed result, changed files, decisions,
-checks, and remaining work with the latest relevant `history.md` entry and
-with work done since that entry. A repeated invocation without new work must
-not create another entry or alter the old timestamp. If there is no new task
-work to record, leave `history.md` untouched and report that briefly. Treat
-writing `history.md` itself as bookkeeping, not new task work.
+**Текущее состояние и правила.** Если проект отдельно хранит текущее состояние, обнови только затронутые сведения, не накапливай хронологию. В проектные инструкции добавляй только устойчивые договорённости, если проект не предписал иное. Исправляй устаревшие пункты вместо дублей. Не создавай файл инструкций ради отчёта.
 
-## 3. Preserve only lasting project guidance
+Проверь запись и повторно сверь статус Git. Включи в блок локальные изменения, в том числе заметки, изменённые самим handoff. Если запись запрещена, неоднозначна или не удалась, объясни причину и перенеси несохранённые факты в блок.
 
-Update the active project's `AGENTS.md` for Pi and Codex or `CLAUDE.md`
-for Claude Code only when this task established a genuinely durable rule or an
-architectural constraint that future work must follow. Use whichever of
-these files the project actually uses; if both are present, keep relevant
-guidance consistent. Do not create either file merely to record this task.
-Do not put dates, file lists, test results, progress notes, or next steps in
-those instruction files; those belong in `history.md`. Avoid duplicate rules.
+## 3. Дай первый запрос для нового чата
 
-## 4. Prepare the next chat
-
-Return a short, copyable block in the user's language:
+Один копируемый блок без ручного заполнения. Ориентир – до 25 строк, для простой задачи короче. Оставь только применимое. Проверь пути. При переходе к независимой задаче не переноси ненужные детали предыдущей.
 
 ```text
----NEXT SESSION START---
-Проект: <active project>
-Итог: <verified result>
-Контекст: <one or two lasting decisions or constraints>
-Проверки: <actual outcomes or «не запускались»>
-Осталось: <unfinished work or «нет»>
-Следующий шаг: <concrete next step>
----END---
+Проект: <рабочий каталог, репозитории и ветки>
+Сначала прочитай: <пути и зачем они нужны>
+Результат: <что готово или где остановились>
+Решение: <что выбрали и почему>
+Проверено: <результаты и границы проверок>
+Не проверено: <неизвестное и блокеры>
+Сохранить: <локальные изменения, артефакты, состояние ядра>
+Следующая задача: <цель пользователя и ожидаемый результат>
+Перед началом: <что могло измениться и как сверить>
+Ограничения: <что не делать без согласования>
 ```
 
-Mention whether `history.md` was appended or left unchanged. Keep the block
-brief and do not require the user to reconstruct facts from the old chat.
+- Передай задачу от лица пользователя без расширения полномочий. Обсуждение не означает реализацию, подготовка не означает запуск. Не переноси разовое разрешение на новые действия.
+- Для Flow вместо пересказа плана укажи путь к документам, фазу, ID карточек и подходящую команду для согласованного шага. Доступность карточки не означает поручение её выполнить.
+- Если цель не выбрана, напиши «Следующая задача не выбрана». Варианты, если полезны, предложи отдельно после блока, не больше двух.
+
+Проверь, что для продолжения достаточно самого блока. После него назови фактически изменённые заметки или причину, по которой они остались без изменений.

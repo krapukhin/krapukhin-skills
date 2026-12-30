@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fix-pi-open-tui",
+  "version": "0.1.0",
+  "description": "Restore the compact Pi footer after a pi-open-tui update."
+}

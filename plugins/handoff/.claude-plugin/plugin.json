@@ -1,5 +1,5 @@
 {
   "name": "handoff",
   "version": "0.2.0",
-  "description": "Records a verified task handoff in history.md and prepares a concise next-chat summary for Claude Code and Codex."
+  "description": "Checks task outcomes, updates project notes without duplicates and prepares a ready-to-use prompt for the next session."
 }

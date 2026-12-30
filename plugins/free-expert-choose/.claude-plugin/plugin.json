@@ -1,0 +1,5 @@
+{
+  "name": "free-expert-choose",
+  "version": "0.1.0",
+  "description": "Select a ranked free OpenRouter model for the free-expert profile in Pi."
+}

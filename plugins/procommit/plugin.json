@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "procommit",
+  "version": "0.1.0",
+  "description": "Check commit contents and draft commit messages or merge requests without changing Git."
+}

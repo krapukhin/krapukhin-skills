@@ -1,0 +1,19 @@
+--- a/extensions/open-tui/footer.ts
++++ b/extensions/open-tui/footer.ts
+@@ -632,6 +632,16 @@
+ 				);
+ 				const ellipsis = theme.fg("dim", "...");
+ 				const contributedTop = fitContributedRow(1, "plain", builtins, contributions, width, theme);
++				// Keep the full two-row layout when project details are enabled or space is tight.
++				const hasProjectDetails = builtins.cwd || builtins.hostname || builtins.sessionName || builtins.git || builtins.runtime;
++				if (!hasProjectDetails && !contributedTop && segments.extensionStatusesInMainRow) {
++					const right = [bottom.right, builtins.timer?.text, builtins.context?.text]
++						.filter(Boolean).join(theme.fg("dim", " · "));
++					if (visibleWidth(bottom.left) + 2 + visibleWidth(right) <= width) {
++						return [alignRight(bottom.left, right, width, theme)];
++					}
++				}
++
+ 				let line1: string;
+ 				if (contributedTop) {
+ 					line1 = alignContributedRow(contributedTop, width, theme);

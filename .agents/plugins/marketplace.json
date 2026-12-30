@@ -27,6 +27,60 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "starter",
+      "source": {"source": "local", "path": "./plugins/starter"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    },
+    {
+      "name": "ml-project",
+      "source": {"source": "local", "path": "./plugins/ml-project"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    },
+    {
+      "name": "conventions-check",
+      "source": {"source": "local", "path": "./plugins/conventions-check"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    },
+    {
+      "name": "obsidian",
+      "source": {"source": "local", "path": "./plugins/obsidian"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    },
+    {
+      "name": "flow",
+      "source": {"source": "local", "path": "./plugins/flow"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    },
+    {
+      "name": "procommit",
+      "source": {"source": "local", "path": "./plugins/procommit"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    },
+    {
+      "name": "weekly-review",
+      "source": {"source": "local", "path": "./plugins/weekly-review"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    },
+    {
+      "name": "free-expert-choose",
+      "source": {"source": "local", "path": "./plugins/free-expert-choose"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    },
+    {
+      "name": "fix-pi-open-tui",
+      "source": {"source": "local", "path": "./plugins/fix-pi-open-tui"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
     }
   ]
 }
